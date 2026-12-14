@@ -34,4 +34,25 @@ def search_words(question: str, chunks: list[Chunk], k: int = 3) -> list[Chunk]:
     This is the core idea of BM25, the standard keyword search (slide 45). BM25 adds
     adjustments for how often a word repeats and for chunk length.
     """
-    raise NotImplementedError("Step 3: write search_words in askcode/search_words.py")
+    question_words = set(words(question)) - STOPWORDS
+    if not question_words or not chunks:
+        return []
+
+    chunk_words = [set(words(chunk.name + "\n" + chunk.text)) for chunk in chunks]
+
+    df = {
+        word: sum(1 for cw in chunk_words if word in cw)
+        for word in question_words
+    }
+    df = {word: count for word, count in df.items() if count}
+    weights = {
+        word: math.log(len(chunks) / count) for word, count in df.items()
+    }
+
+    scored = [
+        (round(sum(weights[w] for w in question_words if w in cw), 6), chunk)
+        for cw, chunk in zip(chunk_words, chunks)
+    ]
+    hits = [(score, chunk) for score, chunk in scored if score > 0]
+    hits.sort(key=lambda pair: pair[0], reverse=True)
+    return [chunk for _, chunk in hits[:k]]
