@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "prompt_key": "833ca7db60fda6cf9e36b75207f0f716",
+  "asked_at": "2026-12-14T02:54:01+00:00",
+  "input_tokens": 2230,
+  "output_tokens": 717,
+  "text": "{\n  \"answer\": \"SessionRedirectMixin.rebuild_method rewrites the method during redirects. Starting with POST: a 302 is rewritten to GET (302 branch); the next request is GET. A 303 is also rewritten to GET (303 branch), so it stays GET. A 301 only rewrites POST to GET, but the method is already GET, so it stays GET. Therefore the redirected requests use GET, GET, GET respectively.\",\n  \"file\": \"sessions.py\",\n  \"line\": \"333-353\"\n}"
+}

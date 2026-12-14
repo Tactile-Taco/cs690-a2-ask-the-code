@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "prompt_key": "3c38247a194cb84b7b349bf225449284",
+  "asked_at": "2026-12-14T02:54:09+00:00",
+  "input_tokens": 1480,
+  "output_tokens": 571,
+  "text": "{\n  \"answer\": \"For text/html with no charset, requests records ISO-8859-1; get_encoding_from_headers decides it. For application/json with no charset, it returns utf-8.\",\n  \"file\": \"requests/utils.py\",\n  \"line\": \"556-561\"\n}"
+}

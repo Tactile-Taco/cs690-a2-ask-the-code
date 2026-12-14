@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "prompt_key": "779fea320a25e2d8e8eed78d6562edd2",
+  "asked_at": "2026-12-14T02:55:52+00:00",
+  "input_tokens": 2600,
+  "output_tokens": 2663,
+  "text": "{\"answer\": \"The provided code does not contain information about the current release manager or the next planned release.\", \"file\": null, \"line\": null}"
+}

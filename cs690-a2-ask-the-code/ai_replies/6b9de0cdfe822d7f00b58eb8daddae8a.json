@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "prompt_key": "6b9de0cdfe822d7f00b58eb8daddae8a",
+  "asked_at": "2026-12-14T02:54:51+00:00",
+  "input_tokens": 1628,
+  "output_tokens": 4096,
+  "text": ""
+}
