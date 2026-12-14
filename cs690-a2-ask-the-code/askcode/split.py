@@ -40,7 +40,39 @@ def split_file(path: Path, root: Path) -> list[Chunk]:
     and each decorator node has its own .lineno. A class node has .name and .body.
     Read the file with encoding="utf-8".
     """
-    raise NotImplementedError("Step 2: write split_file in askcode/split.py")
+    source = path.read_text(encoding="utf-8")
+    lines = source.split("\n")
+    relative = path.relative_to(root).as_posix()
+    tree = ast.parse(source)
+
+    chunks: list[Chunk] = []
+
+    def add(node: ast.FunctionDef | ast.AsyncFunctionDef, name: str) -> None:
+        if node.decorator_list:
+            start_line = min(d.lineno for d in node.decorator_list)
+        else:
+            start_line = node.lineno
+        end_line = node.end_lineno
+        assert end_line is not None
+        chunks.append(
+            Chunk(
+                file=relative,
+                name=name,
+                start_line=start_line,
+                end_line=end_line,
+                text="\n".join(lines[start_line - 1 : end_line]),
+            )
+        )
+
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            add(node, node.name)
+        elif isinstance(node, ast.ClassDef):
+            for child in node.body:
+                if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    add(child, f"{node.name}.{child.name}")
+
+    return chunks
 
 
 def split_corpus(root: Path = CORPUS_DIR) -> list[Chunk]:
@@ -50,4 +82,8 @@ def split_corpus(root: Path = CORPUS_DIR) -> list[Chunk]:
     and sorted as plain strings. Keep each file's chunks in file order.
     For the requests codebase this returns 230 chunks.
     """
-    raise NotImplementedError("Step 2: write split_corpus in askcode/split.py")
+    root = Path(root)
+    paths = sorted(
+        root.rglob("*.py"), key=lambda p: p.relative_to(root).as_posix()
+    )
+    return [chunk for path in paths for chunk in split_file(path, root)]
