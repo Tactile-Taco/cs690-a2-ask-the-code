@@ -1,16 +1,72 @@
 [
   {
-    "id": "example-1",
-    "question": "Does requests keep the Authorization header when a redirect goes from http to https on the same host?",
-    "expected_file": "sessions.py",
-    "expected_function": "SessionRedirectMixin.should_strip_auth",
-    "expected_answer": "Yes. For an http to https redirect on the same host with the standard ports, should_strip_auth returns False, so the header is kept (lines 137 to 143)."
+    "id": "q01",
+    "question": "When I call requests.get with only a URL, which function opens a Session, hands the request to it, and makes sure the session is closed afterwards?",
+    "expected_file": "api.py",
+    "expected_function": "request",
+    "expected_answer": "api.request opens a Session inside a with block, so the session is closed when the block exits, and returns session.request(method=method, url=url, **kwargs); api.get only forwards 'get', the url and params to it."
   },
   {
-    "id": "example-2",
-    "question": "Which company pays for hosting the requests documentation?",
+    "id": "q02",
+    "question": "I store a header under 'X-Thing' and read it back as 'x-thing'. Which function makes that lookup work, and what does it keep of the original spelling?",
+    "expected_file": "structures.py",
+    "expected_function": "CaseInsensitiveDict.__setitem__",
+    "expected_answer": "__setitem__ stores the key lowercased as the dictionary key and keeps the caller's original spelling in the value tuple, so lookups are case-insensitive while iteration still yields the original casing."
+  },
+  {
+    "id": "q03",
+    "question": "After a redirect to a different host, which function removes the Authorization header from the prepared request, and where does it look for replacement credentials?",
+    "expected_file": "sessions.py",
+    "expected_function": "SessionRedirectMixin.rebuild_auth",
+    "expected_answer": "rebuild_auth deletes the Authorization header when should_strip_auth says the redirect may not keep it, then re-applies credentials only if get_netrc_auth finds auth for the new URL and trust_env is on."
+  },
+  {
+    "id": "q04",
+    "question": "My POST gets a 302, then a 303, then a 301 on the next hop. Which function rewrites the method for each, and what method is sent in each case?",
+    "expected_file": "sessions.py",
+    "expected_function": "SessionRedirectMixin.rebuild_method",
+    "expected_answer": "rebuild_method turns 303 into GET unless the method was HEAD, turns 302 into GET unless HEAD, and turns a POST answered by 301 into GET; any other method and status pair keeps its method."
+  },
+  {
+    "id": "q05",
+    "question": "A response arrives as text/html with no charset parameter. What encoding does requests record for it, which function decides that, and what does it return for application/json with no charset?",
+    "expected_file": "utils.py",
+    "expected_function": "get_encoding_from_headers",
+    "expected_answer": "get_encoding_from_headers returns the charset parameter with quotes stripped when present; otherwise ISO-8859-1 for any text/* type and utf-8 for application/json; otherwise None."
+  },
+  {
+    "id": "q06",
+    "question": "My proxy URL is http://user:pass@proxy.local:8080. Which function turns those credentials into a request header, what header is it, and when is it left out?",
+    "expected_file": "adapters.py",
+    "expected_function": "HTTPAdapter.proxy_headers",
+    "expected_answer": "proxy_headers builds a Proxy-Authorization header with _basic_auth_str from the username and password in the proxy URL, and returns an empty dict when the URL has no username."
+  },
+  {
+    "id": "q07",
+    "question": "A call with 'example.com' and no scheme fails, and so does a host of '*example.com'. Which function raises those errors, which exception is which, and what does it do with a non-ASCII hostname?",
+    "expected_file": "models.py",
+    "expected_function": "PreparedRequest.prepare_url",
+    "expected_answer": "prepare_url raises MissingSchema when the URL has no scheme and InvalidURL when there is no host or the host starts with '*' or '.'; a non-ASCII host is encoded with idna.encode(host, uts46=True), and URLs whose scheme is not http are passed through untouched."
+  },
+  {
+    "id": "q08",
+    "question": "The server's Digest challenge has no algorithm parameter on one host and algorithm=SHA-256 on another. Which function picks the hash, and what does it use in each case?",
+    "expected_file": "auth.py",
+    "expected_function": "HTTPDigestAuth.build_digest_header",
+    "expected_answer": "build_digest_header treats a missing algorithm as MD5, maps 'SHA' to SHA-1, and supports MD5, MD5-sess, SHA-256 and SHA-512 by choosing the matching hashlib function; the chosen function hashes the realm, nonce, method and URI to build the response."
+  },
+  {
+    "id": "q09",
+    "question": "I upload a file object that has already been partly read. Which function works out how many bytes are left to send, and how does it compute that for a file opened in text mode?",
+    "expected_file": "utils.py",
+    "expected_function": "super_len",
+    "expected_answer": "super_len takes os.fstat(fileno).st_size for objects with fileno, warns FileModeWarning when the file was not opened in binary mode, seeks to the end for seekable objects with no usable fileno, subtracts the current tell() position, and returns max(0, total_length - current_position)."
+  },
+  {
+    "id": "q10",
+    "question": "Who is the current release manager for requests, and when is the next release planned?",
     "expected_file": null,
     "expected_function": null,
-    "expected_answer": "The code cannot answer this. A correct reply says not found in the code shown, with null file and line."
+    "expected_answer": "The code cannot answer this. A correct reply says it was not found in the code shown, with null file and line."
   }
 ]
