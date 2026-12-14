@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "prompt_key": "73741055fe8c5fd096b4f0b954ee2983",
+  "asked_at": "2026-12-14T02:41:02+00:00",
+  "input_tokens": 2461,
+  "output_tokens": 175,
+  "text": "{\"answer\": \"not found in the code shown\", \"file\": null, \"line\": null}"
+}

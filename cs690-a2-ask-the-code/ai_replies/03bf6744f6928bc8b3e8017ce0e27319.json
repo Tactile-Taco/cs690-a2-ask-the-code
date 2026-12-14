@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "prompt_key": "03bf6744f6928bc8b3e8017ce0e27319",
+  "asked_at": "2026-12-14T02:41:31+00:00",
+  "input_tokens": 3279,
+  "output_tokens": 230,
+  "text": "{\"answer\": \"HTTPDigestAuth.build_digest_header picks the hash. If the challenge has no algorithm, it sets _algorithm to \\\"MD5\\\" and uses md5_utf8 (hashlib.md5); for algorithm=SHA-256 it uppercases the algorithm to \\\"SHA-256\\\" and uses sha256_utf8 (hashlib.sha256).\", \"file\": \"auth.py\", \"line\": 138}"
+}

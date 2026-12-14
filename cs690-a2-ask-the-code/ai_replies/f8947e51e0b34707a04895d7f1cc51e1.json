@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "prompt_key": "f8947e51e0b34707a04895d7f1cc51e1",
+  "asked_at": "2026-12-14T02:41:36+00:00",
+  "input_tokens": 2894,
+  "output_tokens": 307,
+  "text": "{\"answer\": \"super_len computes the remaining bytes as max(0, total_length - current_position). For a file with fileno, it sets total_length from os.fstat(fileno).st_size and, if 'b' is not in o.mode (text mode), it warns with FileModeWarning that this binary size may lead to an incorrect content-length. It then gets current_position from o.tell() when available.\", \"file\": \"utils.py\", \"line\": 157}"
+}
