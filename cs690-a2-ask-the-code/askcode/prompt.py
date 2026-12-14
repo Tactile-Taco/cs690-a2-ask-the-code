@@ -8,6 +8,25 @@ from __future__ import annotations
 
 from askcode.core import NO_CODE, Chunk, Prompt, format_chunk  # noqa: F401
 
+SYSTEM = """Goal:
+Answer questions about the requests library using only the code shown in the user message.
+
+Inputs and outputs:
+The user message contains code chunks with their file, function name and line numbers, then one question. You reply with one JSON object.
+
+Rules:
+- Answer only from the code shown. Do not use outside knowledge.
+- If the code shown does not answer the question, reply with the answer "not found in the code shown", with null for both file and line.
+- Name the function that owns the behaviour, and cite the file exactly as written in the chunk header and a line inside that function.
+- Output JSON only, with nothing before or after it.
+
+Example:
+Question: Which function builds the default request headers?
+{"answer": "default_headers builds a CaseInsensitiveDict with the User-Agent, Accept-Encoding, Accept and Connection headers.", "file": "utils.py", "line": 900}
+
+Reply format:
+Reply with exactly one JSON object with keys "answer" (a string), "file" (a string or null) and "line" (an integer or null). Output nothing before or after the JSON object."""
+
 
 def build_prompt_five_part(question: str, chunks: list[Chunk]) -> Prompt:
     """Build the prompt your pipeline sends to the AI.
@@ -37,4 +56,6 @@ def build_prompt_five_part(question: str, chunks: list[Chunk]) -> Prompt:
        the question. The question comes last. If chunks is empty, put NO_CODE under
        "Code:" instead.
     """
-    raise NotImplementedError("Step 4: write build_prompt_five_part in askcode/prompt.py")
+    parts = [format_chunk(chunk) for chunk in chunks] or [NO_CODE]
+    user = "Code:\n" + "\n\n".join(parts) + "\n\nQuestion:\n" + question
+    return Prompt(system=SYSTEM, user=user)
