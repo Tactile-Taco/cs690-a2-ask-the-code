@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "prompt_key": "6ce8f6af07691c8781b4a5bd9b6480bb",
+  "asked_at": "2026-12-14T02:49:55+00:00",
+  "input_tokens": 1007,
+  "output_tokens": 285,
+  "text": "{\"answer\": \"super_len works out how many bytes are left to send. For a file opened in text mode, it uses os.fstat(fileno).st_size as total_length and emits a FileModeWarning if \\\"b\\\" is not in o.mode; it then gets the current position with tell() and returns max(0, total_length - current_position).\", \"file\": \"utils.py\", \"line\": 157}"
+}

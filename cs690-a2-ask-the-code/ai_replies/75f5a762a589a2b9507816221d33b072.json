@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "prompt_key": "75f5a762a589a2b9507816221d33b072",
+  "asked_at": "2026-12-14T02:49:41+00:00",
+  "input_tokens": 542,
+  "output_tokens": 182,
+  "text": "{\"answer\": \"proxy_headers turns the proxy URL credentials into the Proxy-Authorization header using _basic_auth_str(username, password), and it is left out when username is empty/falsy.\", \"file\": \"adapters.py\", \"line\": 608}"
+}

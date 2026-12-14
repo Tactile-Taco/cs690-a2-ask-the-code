@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "prompt_key": "47899989ad2d148df235e502b3002ed4",
+  "asked_at": "2026-12-14T02:49:27+00:00",
+  "input_tokens": 382,
+  "output_tokens": 148,
+  "text": "{\"answer\": \"CaseInsensitiveDict.__setitem__ makes the case-insensitive lookup work: it stores the value in self._store under key.lower(), while keeping the original key spelling alongside the value as (key, value).\", \"file\": \"structures.py\", \"line\": 49}"
+}

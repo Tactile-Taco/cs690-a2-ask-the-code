@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "prompt_key": "c2fc87644d868ba4bbef2ec6e0afacee",
+  "asked_at": "2026-12-14T02:49:30+00:00",
+  "input_tokens": 535,
+  "output_tokens": 219,
+  "text": "{\"answer\": \"SessionRedirectMixin.rebuild_auth removes the Authorization header when should_strip_auth indicates it should be stripped after a redirect, and it looks for replacement credentials using get_netrc_auth(url) when self.trust_env is true.\", \"file\": \"sessions.py\", \"line\": 298}"
+}

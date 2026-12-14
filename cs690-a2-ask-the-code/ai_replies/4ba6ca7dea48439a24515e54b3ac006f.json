@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "prompt_key": "4ba6ca7dea48439a24515e54b3ac006f",
+  "asked_at": "2026-12-14T02:48:47+00:00",
+  "input_tokens": 57583,
+  "output_tokens": 164,
+  "text": "{\"answer\": \"get_encoding_from_headers decides the encoding from the Content-Type header: if there is no charset parameter and 'text' is in the content type it returns 'ISO-8859-1', and if 'application/json' is in the content type with no charset it returns 'utf-8' (based on RFC 4627).\", \"file\": \"utils.py\", \"line\": 557}"
+}

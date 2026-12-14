@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "prompt_key": "4b348054c37b10cbca42943854f59236",
+  "asked_at": "2026-12-14T02:49:51+00:00",
+  "input_tokens": 1523,
+  "output_tokens": 326,
+  "text": "{\"answer\": \"build_digest_header selects the hash: when algorithm is None it sets _algorithm to \\\"MD5\\\" and uses md5_utf8/hashlib.md5; when algorithm is SHA-256 it sets _algorithm to \\\"SHA-256\\\" and uses sha256_utf8/hashlib.sha256.\", \"file\": \"auth.py\", \"line\": 138}"
+}

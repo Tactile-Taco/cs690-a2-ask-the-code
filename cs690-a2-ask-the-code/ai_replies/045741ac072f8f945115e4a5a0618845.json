@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "prompt_key": "045741ac072f8f945115e4a5a0618845",
+  "asked_at": "2026-12-14T02:49:08+00:00",
+  "input_tokens": 57593,
+  "output_tokens": 683,
+  "text": "{\"answer\": \"PreparedRequest.prepare_url raises MissingSchema when the URL has no scheme, raises InvalidURL for a host starting with '*' or '.', and for a non-ASCII hostname it calls _get_idna_encoded_host to IDNA-encode it, converting an idna.IDNAError/UnicodeError into InvalidURL('URL has an invalid label.').\", \"file\": \"models.py\", \"line\": 438}"
+}

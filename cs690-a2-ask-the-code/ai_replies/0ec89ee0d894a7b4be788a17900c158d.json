@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "prompt_key": "0ec89ee0d894a7b4be788a17900c158d",
+  "asked_at": "2026-12-14T02:48:30+00:00",
+  "input_tokens": 57583,
+  "output_tokens": 600,
+  "text": "{\"answer\": \"CaseInsensitiveDict.__setitem__ makes the lookup work by storing the value under the lowercased key, while keeping the original key spelling alongside the value in the stored tuple; __getitem__ lowercases the key on read.\", \"file\": \"structures.py\", \"line\": 49}"
+}

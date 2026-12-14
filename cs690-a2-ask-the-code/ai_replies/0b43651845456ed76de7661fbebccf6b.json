@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "prompt_key": "0b43651845456ed76de7661fbebccf6b",
+  "asked_at": "2026-12-14T02:49:35+00:00",
+  "input_tokens": 570,
+  "output_tokens": 346,
+  "text": "{\"answer\": \"SessionRedirectMixin.rebuild_method rewrites the method. For the first 302, a POST becomes GET. For the next 303, the current GET stays GET. For the next 301, the current GET stays GET because rebuild_method only changes a 301 to GET when the current method is POST.\", \"file\": \"sessions.py\", \"line\": 345}"
+}

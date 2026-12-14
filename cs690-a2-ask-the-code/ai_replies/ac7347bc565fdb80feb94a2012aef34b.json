@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "prompt_key": "ac7347bc565fdb80feb94a2012aef34b",
+  "asked_at": "2026-12-14T02:48:22+00:00",
+  "input_tokens": 57578,
+  "output_tokens": 274,
+  "text": "{\"answer\": \"request opens a Session using a with statement, calls session.request inside it, and the with block ensures the session is closed afterwards.\", \"file\": \"api.py\", \"line\": 58}"
+}
