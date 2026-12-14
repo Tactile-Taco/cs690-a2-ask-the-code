@@ -30,4 +30,41 @@ def parse_reply(text: str) -> dict:
 
     Return a new dict with exactly the three keys and the values from the reply.
     """
-    raise NotImplementedError("Step 4: write parse_reply in askcode/answer.py")
+    text = text.strip()
+    lines = text.split("\n")
+    if (
+        len(lines) >= 3
+        and lines[0] in ("```", "```json")
+        and lines[-1] == "```"
+    ):
+        text = "\n".join(lines[1:-1]).strip()
+
+    try:
+        obj = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise BadReply(f"reply is not one JSON value: {exc}") from exc
+    if not isinstance(obj, dict):
+        raise BadReply("reply is not a JSON object")
+
+    if set(obj) != {"answer", "file", "line"}:
+        raise BadReply("reply must have exactly the keys answer, file and line")
+
+    answer = obj["answer"]
+    file = obj["file"]
+    line = obj["line"]
+
+    if not isinstance(answer, str) or not answer.strip():
+        raise BadReply("answer must be a non-empty string")
+
+    if file is not None and (not isinstance(file, str) or file == ""):
+        raise BadReply("file must be a non-empty string or null")
+
+    if line is not None and (
+        not isinstance(line, int) or isinstance(line, bool) or line < 1
+    ):
+        raise BadReply("line must be an integer of at least 1, or null")
+
+    if (file is None) != (line is None):
+        raise BadReply("file and line must both be null or both be set")
+
+    return {"answer": answer, "file": file, "line": line}
